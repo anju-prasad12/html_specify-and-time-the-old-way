@@ -60,12 +60,12 @@
   function now(){return elapsed+(t0?Date.now()-t0:0);}
   function nowWait(){return wait+(w0?Date.now()-w0:0);}
   function render(){$('#tTotal').textContent=fmt(now());$('#tWait').textContent=fmt(nowWait());}
-  var startBtn=$('#startBtn'),waitBtn=$('#waitBtn'),stopBtn=$('#stopBtn'),lapBtn=$('#lapBtn');
-  startBtn.addEventListener('click',function(){
+  var startTimerBtn=$('#startTimerBtn'),waitBtn=$('#waitBtn'),stopBtn=$('#stopBtn'),lapBtn=$('#lapBtn');
+  startTimerBtn.addEventListener('click',function(){
     if(t0)return;
     if(!elapsed){setField('start',clock());data.laps=[];lastLap=0;drawLaps();}
     t0=Date.now();tick=setInterval(render,250);
-    startBtn.disabled=true;startBtn.textContent='Running';waitBtn.disabled=false;stopBtn.disabled=false;lapBtn.disabled=false;save();
+    startTimerBtn.disabled=true;startTimerBtn.textContent='Running';waitBtn.disabled=false;stopBtn.disabled=false;lapBtn.disabled=false;save();
   });
   waitBtn.addEventListener('click',function(){
     if(w0){wait+=Date.now()-w0;w0=null;waitBtn.setAttribute('aria-pressed','false');waitBtn.textContent='I am waiting';}
@@ -83,7 +83,7 @@
     elapsed=now();t0=null;clearInterval(tick);render();
     data.tElapsed=elapsed;data.tWait=wait;
     setField('end',clock());setField('total',mins(elapsed));setField('wait',mins(wait));
-    startBtn.disabled=true;startBtn.textContent='Finished';waitBtn.disabled=true;waitBtn.setAttribute('aria-pressed','false');waitBtn.textContent='I am waiting';
+    startTimerBtn.disabled=true;startTimerBtn.textContent='Finished';waitBtn.disabled=true;waitBtn.setAttribute('aria-pressed','false');waitBtn.textContent='I am waiting';
     stopBtn.disabled=true;lapBtn.disabled=true;save();
   });
   function drawLaps(){
@@ -92,7 +92,7 @@
       tr.innerHTML='<td>'+(i+1)+'</td><td></td><td>'+fmt(l.ms)+'</td>';tr.children[1].textContent=l.name;tb.appendChild(tr);});
     $('#lapTable').hidden=!data.laps.length;
   }
-  if(elapsed){startBtn.disabled=true;startBtn.textContent='Finished';}
+  if(elapsed){startTimerBtn.disabled=true;startTimerBtn.textContent='Finished';}
   render();drawLaps();
 
   /* sort steps */
@@ -118,7 +118,7 @@
 
   /* evidence */
   var ev=[
-    {t:'Task card: task, input, output, “good” line and steps',ok:function(){return data.task&&data.input&&data.output&&data.good&&stepList().length;}},
+    {t:'Task card: task, input, output, "good" line and steps',ok:function(){return data.task&&data.input&&data.output&&data.good&&stepList().length;}},
     {t:'Baseline run: one full run by hand, with no AI',ok:function(){return data.end||data.laps.length;}},
     {t:'Timing record: start, end, waiting and rework',ok:function(){return data.start&&data.end&&data.wait!==undefined&&data.wait!==''&&data.rework;}},
     {t:'Output sample: copy, description or photo',ok:function(){return !!data.sample;}},
@@ -159,9 +159,9 @@
 
   /* rubric */
   var crit=[
-    {n:'Task card',l:['Input or output is missing.','Input and output are written, but there is no “good” line to check against.','Input, output and a “good” line that can be checked are all written.','All of that, plus special cases, clear enough for another person to do the task from it.']},
+    {n:'Task card',l:['Input or output is missing.','Input and output are written, but there is no "good" line to check against.','Input, output and a "good" line that can be checked are all written.','All of that, plus special cases, clear enough for another person to do the task from it.']},
     {n:'Timing record',l:['No times are written.','Only a total time is written.','Start, end, waiting and rework are written for one full run.','All of that, plus a time for each step and the checks done.']},
-    {n:'Sorting the steps',l:['Steps are not sorted.','Some steps are sorted.','Every step is marked as “AI could help”, “A person must decide” or “Ask a senior”.','All of that, plus who to ask and why, for each step that needs a person.']},
+    {n:'Sorting the steps',l:['Steps are not sorted.','Some steps are sorted.','Every step is marked as "AI could help", "A person must decide" or "Ask a senior".','All of that, plus who to ask and why, for each step that needs a person.']},
     {n:'Reflection',l:['Reflection is blank.','It only says what happened.','It names the slowest step and where a mistake is likely.','It also says where to put a check, with a reason from the timing record.']}
   ];
   var lvNames=['1 Not demonstrated','2 Emerging','3 Meets standard','4 Secure transfer'];
@@ -177,4 +177,39 @@
   });
 
   setLane(data.lane);evidence();
+
+  /* ---- slide deck: cover + Back / Next paging ---- */
+  var cover=$('#cover'),deck=$('#deck'),deckFoot=$('#deckFoot');
+  var pages=$$('#deck > .page');
+  var backBtn=$('#backBtn'),nextBtn=$('#nextBtn'),deckCount=$('#deckCount'),deckFill=$('#deckFill');
+  var coverHint=$('#coverHint');
+  if(coverHint)coverHint.textContent=pages.length+' slides · your answers save on this device as you go';
+  var cur=0;
+
+  function showPage(i){
+    cur=Math.max(0,Math.min(pages.length-1,i));
+    pages.forEach(function(p,idx){p.hidden=idx!==cur;});
+    backBtn.disabled=cur===0;
+    var last=cur===pages.length-1;
+    nextBtn.hidden=last;
+    deckCount.textContent=(cur+1)+' / '+pages.length;
+    deckFill.style.width=((cur+1)/pages.length*100)+'%';
+    window.scrollTo(0,0);
+  }
+
+  function openDeck(i){
+    cover.hidden=true;deck.hidden=false;deckFoot.hidden=false;
+    showPage(i);
+  }
+
+  $('#startBtn').addEventListener('click',function(){openDeck(0);});
+  backBtn.addEventListener('click',function(){showPage(cur-1);});
+  nextBtn.addEventListener('click',function(){showPage(cur+1);});
+  $$('[data-goto]').forEach(function(b){
+    b.addEventListener('click',function(){openDeck(parseInt(b.dataset.goto,10));});
+  });
+  var restartBtn=$('#restartBtn');
+  if(restartBtn)restartBtn.addEventListener('click',function(){
+    deck.hidden=true;deckFoot.hidden=true;cover.hidden=false;window.scrollTo(0,0);
+  });
 })();

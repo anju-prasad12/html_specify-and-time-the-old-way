@@ -7,24 +7,32 @@
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="wrap">
 
-<header>
-  <div class="meta">Section 4.1 Build the Method · Practical Lab · AAI-E-MC4-S01-LAB01</div>
-  <h1>Specify and Time the Old Way</h1>
-  <p class="lead">Today you do one weekly task by hand, with no AI, and measure it. This measurement is your starting point. Later, you compare your AI method against it.</p>
-  <div class="facts">
-    <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>90 minutes</span>
-    <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M9.5 5.2A8 8 0 0 1 20 12a8 8 0 0 1-1.6 4.8M5.6 5.6A8 8 0 0 0 12 20a8 8 0 0 0 4.4-1.3"/></svg>No AI tool in this lab</span>
-    <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M8.5 12a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="16" r="1"/><path d="M3 3l18 18"/></svg>Works without internet</span>
+<section class="cover" id="cover">
+  <div class="cover-inner">
+    <span class="badge-pill"><span class="dot"></span>Section 4.1 Build the Method · Practical Lab</span>
+    <h1>Specify and Time the Old Way</h1>
+    <p class="lead">Today you do one weekly task by hand, with no AI, and measure it. This measurement is your starting point. Later, you compare your AI method against it.</p>
+    <div class="facts">
+      <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>90 minutes</span>
+      <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M9.5 5.2A8 8 0 0 1 20 12a8 8 0 0 1-1.6 4.8M5.6 5.6A8 8 0 0 0 12 20a8 8 0 0 0 4.4-1.3"/></svg>No AI tool in this lab</span>
+      <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>AAI-E-MC4-S01-LAB01</span>
+    </div>
+    <button type="button" class="btn start" id="startBtn">Start the lab
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+    </button>
+    <p class="cover-hint" id="coverHint"></p>
   </div>
-</header>
+</section>
 
-<section class="card lane" aria-labelledby="laneH">
+<main class="wrap deck" id="deck" hidden>
+
+<!-- 0: group + jump nav -->
+<section class="card lane page" aria-labelledby="laneH">
   <h2 id="laneH" class="h3">Choose your group</h2>
   <p class="hint">Only the examples change. The work and the checking stay the same.</p>
   <div class="seg" role="group" aria-label="Your group">
@@ -32,38 +40,52 @@
     <button type="button" data-lane="college" aria-pressed="false">College first year</button>
   </div>
   <p class="lane-eg" id="laneEg"></p>
+
+  <nav class="plan" aria-label="Jump to a step">
+    <p class="hint small plan-h">Tap any step below to jump straight to it.</p>
+    <ol>
+      <li><button type="button" class="plan-link" data-goto="1" style="--step-c:var(--blue)"><span class="m">intro</span>Help rules</button></li>
+      <li><button type="button" class="plan-link" data-goto="2" style="--step-c:var(--royal)"><span class="m">10 min</span>Get ready</button></li>
+      <li><button type="button" class="plan-link" data-goto="3" style="--step-c:var(--teal)"><span class="m">20 min</span>Task card: basics</button></li>
+      <li><button type="button" class="plan-link" data-goto="4" style="--step-c:var(--violet)"><span class="m">20 min</span>Task card: safe use</button></li>
+      <li><button type="button" class="plan-link" data-goto="5" style="--step-c:var(--pink)"><span class="m">30 min</span>Timer</button></li>
+      <li><button type="button" class="plan-link" data-goto="6" style="--step-c:var(--orange)"><span class="m">30 min</span>Timing record</button></li>
+      <li><button type="button" class="plan-link" data-goto="7" style="--step-c:var(--green)"><span class="m">15 min</span>Check and sort</button></li>
+      <li><button type="button" class="plan-link" data-goto="8" style="--step-c:var(--royal2)"><span class="m">15 min</span>Reflect and submit</button></li>
+      <li><button type="button" class="plan-link" data-goto="9" style="--step-c:var(--gold)"><span class="m">ref</span>How it's checked</button></li>
+    </ol>
+  </nav>
 </section>
 
-<nav class="plan" aria-label="Lab plan">
-  <ol>
-    <li><a href="#s1"><span class="m">10 min</span>Get ready</a></li>
-    <li><a href="#s2"><span class="m">20 min</span>Write the task card</a></li>
-    <li><a href="#s3"><span class="m">30 min</span>Do it by hand and time it</a></li>
-    <li><a href="#s4"><span class="m">15 min</span>Check and sort the steps</a></li>
-    <li><a href="#s5"><span class="m">15 min</span>Reflect and submit</a></li>
-  </ol>
-</nav>
-
-<!-- Help rules -->
-<section class="card rules" aria-labelledby="rulesH">
-  <h2 id="rulesH" class="h3">Help rules</h2>
+<!-- 1: Help rules -->
+<section class="zone page" id="s1" style="--step-c:var(--blue)">
+  <div class="zone-head">
+    <span class="num">1</span>
+    <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    <h3>Help rules</h3>
+  </div>
   <div class="cols3">
-    <div><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>You may</h3>
+    <div><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;color:var(--green)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>You may</h3>
       <ul><li>Ask the facilitator to explain an instruction.</li><li>Ask for the practice input.</li><li>Look at your Method Build Card.</li></ul></div>
-    <div><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>You may not</h3>
-      <ul><li>Use any AI tool.</li><li>Let someone do the task for you.</li><li>Copy another learner’s times.</li><li>Use real personal or private data.</li></ul></div>
-    <div><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Do on your own</h3>
+    <div><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;color:var(--red)"><path d="M6 6l12 12M18 6L6 18"/></svg>You may not</h3>
+      <ul><li>Use any AI tool.</li><li>Let someone do the task for you.</li><li>Copy another learner's times.</li><li>Use real personal or private data.</li></ul></div>
+    <div><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;color:var(--royal)"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Do on your own</h3>
       <ul><li>The task card.</li><li>The timed run.</li><li>Your reflection.</li></ul></div>
   </div>
 </section>
 
-<!-- Step 1 -->
-<section class="step" id="s1">
-  <div class="step-head"><span class="num">1</span><h2>Get ready</h2><span class="m">10 min</span></div>
+<!-- 2: Step 1 Get ready -->
+<section class="zone page" id="s2" style="--step-c:var(--royal)">
+  <div class="zone-head">
+    <span class="num">2</span>
+    <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg>
+    <h3>Get ready</h3>
+    <span class="m">10 min</span>
+  </div>
   <ul class="ticks">
     <li><label><input type="checkbox" data-k="g1"> I have picked one task that repeats every week or month.</label></li>
     <li><label><input type="checkbox" data-k="g2"> I have the practice input from the facilitator. It is made up or approved.</label></li>
-    <li><label><input type="checkbox" data-k="g3"> I have a clock or this page’s timer ready.</label></li>
+    <li><label><input type="checkbox" data-k="g3"> I have a clock or this page's timer ready.</label></li>
     <li><label><input type="checkbox" data-k="g4"> I have closed all AI tools.</label></li>
   </ul>
   <details class="help">
@@ -74,9 +96,14 @@
   </details>
 </section>
 
-<!-- Step 2 -->
-<section class="step" id="s2">
-  <div class="step-head"><span class="num">2</span><h2>Write the task card</h2><span class="m">20 min</span></div>
+<!-- 3: Step 2 task basics -->
+<section class="zone page" id="s3" style="--step-c:var(--teal)">
+  <div class="zone-head">
+    <span class="num">3</span>
+    <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+    <h3>Write the task card: the basics</h3>
+    <span class="m">20 min</span>
+  </div>
   <p class="hint">Write this before you start the task.</p>
   <label class="f"><span>Task name</span><input type="text" data-k="task" data-ph="task"></label>
   <fieldset class="f"><legend>How often does it happen?</legend>
@@ -89,7 +116,17 @@
     <label class="f"><span>What goes in (input)</span><textarea rows="2" data-k="input" data-ph="input"></textarea></label>
     <label class="f"><span>What comes out (output)</span><textarea rows="2" data-k="output" data-ph="output"></textarea></label>
   </div>
-  <label class="f"><span>What does “good” look like? Write something you can check.</span><input type="text" data-k="good" data-ph="good"></label>
+</section>
+
+<!-- 4: Step 2 good/steps/safe -->
+<section class="zone page" id="s4" style="--step-c:var(--violet)">
+  <div class="zone-head">
+    <span class="num">4</span>
+    <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    <h3>Write the task card: steps and safe use</h3>
+    <span class="m">continued</span>
+  </div>
+  <label class="f"><span>What does "good" look like? Write something you can check.</span><input type="text" data-k="good" data-ph="good"></label>
   <label class="f"><span>Steps you follow today, one per line</span><textarea rows="5" data-k="steps" data-ph="steps"></textarea></label>
   <fieldset class="f"><legend>Safe to use AI later? Tick all</legend>
     <ul class="ticks">
@@ -102,19 +139,24 @@
     <div><strong>Stop and ask the facilitator</strong> if you cannot tick all four. Pick a different task.</div></div>
 </section>
 
-<!-- Step 3 -->
-<section class="step" id="s3">
-  <div class="step-head"><span class="num">3</span><h2>Do it by hand and time it</h2><span class="m">30 min</span></div>
+<!-- 5: Step 3 timer -->
+<section class="zone page" id="s5" style="--step-c:var(--pink)">
+  <div class="zone-head">
+    <span class="num">5</span>
+    <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <h3>Do it by hand and time it</h3>
+    <span class="m">30 min</span>
+  </div>
   <p class="hint">Work at your normal speed. Do not rush. A true time is more useful than a fast one.</p>
 
-  <div class="card timer" aria-labelledby="timerH">
-    <h3 id="timerH" class="sr">Timer</h3>
+  <div class="card timer">
+    <h4 class="sr">Timer</h4>
     <div class="clocks">
       <div><span class="lbl">Total time</span><output id="tTotal" class="big">00:00</output></div>
       <div><span class="lbl">Waiting time</span><output id="tWait" class="big soft">00:00</output></div>
     </div>
     <div class="tbtns">
-      <button type="button" class="btn" id="startBtn">Start</button>
+      <button type="button" class="btn" id="startTimerBtn">Start</button>
       <button type="button" class="btn ghost" id="waitBtn" disabled aria-pressed="false">I am waiting</button>
       <button type="button" class="btn ghost" id="stopBtn" disabled>Finish</button>
     </div>
@@ -124,10 +166,18 @@
     </div>
     <div class="table-scroll"><table class="log" id="lapTable" hidden>
       <thead><tr><th scope="col">#</th><th scope="col">Step</th><th scope="col">Time taken</th></tr></thead><tbody></tbody></table></div>
-    <p class="hint small">“Waiting” means time you could not work, for example waiting for a register or a reply. Press it again when you start working.</p>
+    <p class="hint small">"Waiting" means time you could not work, for example waiting for a register or a reply. Press it again when you start working.</p>
   </div>
+</section>
 
-  <h3 class="sub">Your timing record</h3>
+<!-- 6: Step 3 timing record -->
+<section class="zone page" id="s6" style="--step-c:var(--orange)">
+  <div class="zone-head">
+    <span class="num">6</span>
+    <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+    <h3>Your timing record</h3>
+    <span class="m">continued</span>
+  </div>
   <p class="hint">The timer fills some of these. If you timed by hand, type them in.</p>
   <div class="grid4">
     <label class="f"><span>Start time</span><input type="text" data-k="start" placeholder="10:05"></label>
@@ -140,73 +190,123 @@
     <label class="f"><span>Checks you did while working</span><input type="text" data-k="checks" data-ph="checks"></label>
   </div>
   <label class="f"><span>Special cases: anything unusual that came up</span><input type="text" data-k="special" data-ph="special"></label>
-  <label class="f"><span>Output sample: paste or describe it, or note “photo taken”</span><textarea rows="3" data-k="sample"></textarea></label>
+  <label class="f"><span>Output sample: paste or describe it, or note "photo taken"</span><textarea rows="3" data-k="sample"></textarea></label>
 </section>
 
-<!-- Step 4 -->
-<section class="step" id="s4">
-  <div class="step-head"><span class="num">4</span><h2>Check and sort the steps</h2><span class="m">15 min</span></div>
-  <label class="f"><span>Check your output against your “good” line. Did it meet it? What was missing?</span><textarea rows="2" data-k="quality"></textarea></label>
+<!-- 7: Step 4 check and sort -->
+<section class="zone page" id="s7" style="--step-c:var(--green)">
+  <div class="zone-head">
+    <span class="num">7</span>
+    <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 6l1 1 2-2"/><path d="M4 12l1 1 2-2"/><path d="M4 18l1 1 2-2"/></svg>
+    <h3>Check and sort the steps</h3>
+    <span class="m">15 min</span>
+  </div>
+  <label class="f"><span>Check your output against your "good" line. Did it meet it? What was missing?</span><textarea rows="2" data-k="quality"></textarea></label>
   <p class="hint">Now sort each step from your task card. Pick one answer for each.</p>
   <div id="sortList" class="sort"></div>
   <p class="hint small" id="sortEmpty">Write your steps in Step 2 first, one per line. They will appear here.</p>
 </section>
 
-<!-- Step 5 -->
-<section class="step" id="s5">
-  <div class="step-head"><span class="num">5</span><h2>Reflect and submit</h2><span class="m">15 min</span></div>
+<!-- 8: Step 5 reflect + evidence -->
+<section class="zone checkpoint page" id="s8" style="--step-c:var(--royal2)">
+  <div class="zone-head">
+    <span class="num">8</span>
+    <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V8"/><path d="M6 12l6-6 6 6"/><path d="M4 20h16"/></svg>
+    <h3>Reflect and submit</h3>
+    <span class="m">15 min</span>
+  </div>
   <label class="f"><span>Which step took the longest? Why?</span><textarea rows="2" data-k="r1"></textarea></label>
   <label class="f"><span>Where is a mistake most likely, or most costly?</span><textarea rows="2" data-k="r2"></textarea></label>
-  <label class="f"><span>Where would you put a person’s check, and why?</span><textarea rows="2" data-k="r3"></textarea></label>
+  <label class="f"><span>Where would you put a person's check, and why?</span><textarea rows="2" data-k="r3"></textarea></label>
 
-  <div class="card evidence">
-    <h3>Evidence checklist</h3>
+  <div class="subcard" style="--step-c:var(--gold)">
+    <h4>Evidence checklist</h4>
     <p class="hint">Submit all five. The facilitator checks these, not your memory of the lab.</p>
     <ul class="ev" id="evList"></ul>
     <p class="tally" id="evTally" aria-live="polite"></p>
     <div class="tbtns">
       <button type="button" class="btn" id="dlBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download my record</button>
-      <button type="button" class="btn ghost" id="printBtn">Print</button>
-      <button type="button" class="btn ghost" id="clearBtn">Clear all</button>
+      <button type="button" class="btn ghost" id="printBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Print</button>
+      <button type="button" class="btn ghost" id="clearBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>Clear all</button>
     </div>
     <p class="saved" id="saved" aria-live="polite"></p>
   </div>
 </section>
 
-<!-- Rubric -->
-<section class="rubric" id="rubric" aria-labelledby="rubH">
-  <h2 id="rubH">How your work is checked</h2>
-  <h3 class="sub">Must-pass rules</h3>
-  <p class="hint">You must meet all three. If one is missed, the lab is “not yet”, however strong the rest is.</p>
-  <ol class="gates">
-    <li><strong>Safe task.</strong> The task repeats, is allowed, and uses no real private data.</li>
-    <li><strong>Done by hand, by you.</strong> One full run without AI, timed by you or your partner.</li>
-    <li><strong>All five evidence items</strong> are submitted.</li>
-  </ol>
+<!-- 9: Rubric -->
+<section class="page" id="s9">
+  <div class="zone" style="--step-c:var(--gold)">
+    <div class="zone-head">
+      <span class="num">9</span>
+      <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>
+      <h3>How your work is checked</h3>
+    </div>
+    <h4 class="sub">Must-pass rules</h4>
+    <p class="hint">You must meet all three. If one is missed, the lab is "not yet", however strong the rest is.</p>
+    <ol class="gates">
+      <li><strong>Safe task.</strong> The task repeats, is allowed, and uses no real private data.</li>
+      <li><strong>Done by hand, by you.</strong> One full run without AI, timed by you or your partner.</li>
+      <li><strong>All five evidence items</strong> are submitted.</li>
+    </ol>
 
-  <h3 class="sub">Quality levels</h3>
-  <p class="hint">Tap a row to see what each level looks like.</p>
-  <p class="hint small">The four levels: 1 Not demonstrated (not shown yet), 2 Emerging (starting), 3 Meets standard (the pass level), 4 Secure transfer (strong, ready to use again).</p>
-  <div id="rubricRows"></div>
+    <h4 class="sub">Quality levels</h4>
+    <p class="hint">Tap a row to see what each level looks like.</p>
+    <p class="hint small">The four levels: 1 Not demonstrated (not shown yet), 2 Emerging (starting), 3 Meets standard (the pass level), 4 Secure transfer (strong, ready to use again).</p>
+    <div id="rubricRows"></div>
 
-  <h3 class="sub">Two examples</h3>
-  <div class="cols2">
-    <div class="card ex"><h4>Just passes</h4><p>Task card has input, output and a “good” line that can be checked. One timed run with start, end, waiting and rework written. Every step is sorted. Reflection names the slowest step.</p></div>
-    <div class="card ex"><h4>Not yet</h4><p>The learner used an AI tool to make the output, and only wrote a total time. A must-pass rule is missed, so it is not yet, even if the output looks neat.</p></div>
+    <h4 class="sub">Two examples</h4>
+    <div class="cols2">
+      <div class="subcard ex" style="--step-c:var(--green)"><h4>Just passes</h4><p>Task card has input, output and a "good" line that can be checked. One timed run with start, end, waiting and rework written. Every step is sorted. Reflection names the slowest step.</p></div>
+      <div class="subcard ex" style="--step-c:var(--red)"><h4>Not yet</h4><p>The learner used an AI tool to make the output, and only wrote a total time. A must-pass rule is missed, so it is not yet, even if the output looks neat.</p></div>
+    </div>
+    <p class="hint small">Neat design does not earn extra marks. Clear, complete evidence does.</p>
   </div>
-  <p class="hint small">Neat design does not earn extra marks. Clear, complete evidence does.</p>
 </section>
 
-<footer>
-  <dl>
-    <dt>Segment</dt><dd class="mono">AAI-E-MC4-S01-LAB01</dd>
-    <dt>Module</dt><dd>AAI-E-MC4 · Section 4.1 Build the Method</dd>
-    <dt>Type</dt><dd>Practical Lab Task · 1.5 hours</dd>
-    <dt>Mapped criteria</dt><dd class="mono">PC 1.1 to 1.4, PC 2.1 to 2.5</dd>
-  </dl>
-  <p>All examples are made up. Swift AI Academy · Draft for review</p>
-</footer>
+<!-- 10: final -->
+<section class="page done-page" id="pFinal">
+  <div class="done-badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+  <h2>That's the whole lab.</h2>
+  <p class="hint">Make sure all five evidence items are ready, then submit your record to the facilitator.</p>
+
+  <section class="next">
+    <div class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15s-1-5 4-10c4-4 10-4 10-4s0 6-4 10c-5 5-10 4-10 4z"/><path d="M9 15l-4 4"/><circle cx="14" cy="9" r="1.5"/></svg></div>
+    <div>
+      <h3>Do this now</h3>
+      <p>Go back to Step 5, download your record, and hand it to your facilitator before you leave.</p>
+    </div>
+  </section>
+
+  <button type="button" class="btn ghost" id="restartBtn" style="margin-top:1.5rem">Back to the start screen</button>
+
+  <footer>
+    <dl>
+      <dt>Segment</dt><dd class="mono">AAI-E-MC4-S01-LAB01</dd>
+      <dt>Module</dt><dd>AAI-E-MC4 · Section 4.1 Build the Method</dd>
+      <dt>Type</dt><dd>Practical Lab Task · 1.5 hours</dd>
+      <dt>Mapped criteria</dt><dd class="mono">PC 1.1 to 1.4, PC 2.1 to 2.5</dd>
+    </dl>
+    <p>All examples are made up. Swift AI Academy · Draft for review</p>
+  </footer>
+</section>
+
 </main>
+
+<footer class="deck-foot" id="deckFoot" hidden>
+  <button type="button" class="navbtn back" id="backBtn">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    Back
+  </button>
+  <div class="deck-progress">
+    <div class="bar"><div class="fill" id="deckFill"></div></div>
+    <span id="deckCount">1 / 11</span>
+  </div>
+  <button type="button" class="navbtn next" id="nextBtn">
+    Next
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </button>
+</footer>
+
 <script src="script.js" defer></script>
 </body>
 </html>
